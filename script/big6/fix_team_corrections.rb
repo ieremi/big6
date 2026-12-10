@@ -1,8 +1,9 @@
-# One-off data fix: 6 Game rows have team0_id == team1_id (a team
-# "playing itself"), because Scorebook's own source data has
-# topTeamId == bottomTeamId for these — confirmed directly against the raw
-# scorebook_games entries, not an import bug. See known_team_corrections.rb
-# for the reasoning behind each corrected opponent.
+# Data fix: Game rows whose opponent is wrong because Scorebook's own
+# source data has it wrong — 6 with team0_id == team1_id (a team "playing
+# itself") and 1938 spring's 慶大 vs 立大 1回戦, recorded as 慶大 vs 東大.
+# Confirmed directly against the raw scorebook_games entries, not an import
+# bug. See known_team_corrections.rb for the reasoning behind each
+# corrected opponent.
 #
 # game.rb already applies these same overrides on import (so a re-sync
 # resolves team1 correctly from the start), so re-running this after a

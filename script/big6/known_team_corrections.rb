@@ -1,17 +1,25 @@
-# Scorebook's own source data has topTeamId == bottomTeamId for these 6
-# games (a team "playing itself"), confirmed by inspecting the raw
-# scorebook_games entries directly — not a bug in our import. team0 (from
-# topTeamId) is left as Scorebook recorded it; only the opponent
-# (bottomTeamId -> team1) is corrected here, to the team inferred from the
-# surrounding schedule (see each `note`). All 6 predate the official
-# league site's usable range (LEAGUE_OFFICIAL_MIN_YEAR = 2005), so none of
-# this could be cross-checked against a second source — treat these as
-# well-reasoned but unverified.
+# Scorebook's own source data has the wrong opponent for these games,
+# confirmed by inspecting the raw scorebook_games entries directly — not a
+# bug in our import. For 6 of them topTeamId == bottomTeamId (a team
+# "playing itself"); the other one (1938052102) names a team whose series
+# with team0 was already over. team0 (from topTeamId) is left as Scorebook
+# recorded it; only the opponent (bottomTeamId -> team1) is corrected here
+# (see each `note`). The 6 self-play games predate the official league
+# site's usable range (LEAGUE_OFFICIAL_MIN_YEAR = 2005) and their opponents
+# are inferred from the surrounding schedule, so treat them as
+# well-reasoned but unverified. 1938052102 is confirmed by a printed source.
 #
 # Shared between game.rb (applies this at import time, so a re-sync doesn't
-# recreate the team0_id == team1_id row) and fix_team_corrections.rb (which
-# applies it to already-imported rows).
+# recreate the wrong row) and fix_team_corrections.rb (which applies it to
+# already-imported rows).
 KNOWN_TEAM_CORRECTIONS = {
+  1938052102 => {
+    team1_slug: "rikkio",
+    note: "Scorebook元データは「慶大1-4東大」の1回戦。慶大と東大の組は5月14日・15日に慶大が2連勝して" \
+      "終わっており、この季の立大vs慶大は5月22日の2回戦しかない。『立教大学野球部史』（1981年）p.125の" \
+      "戦績に「立教4-1慶應（五月二十一日）」、p.127に立教対慶應一回戦の回ごとの得点（慶應100 000 000、" \
+      "立教101 002 00X）があり、相手は立大。"
+  },
   1966042502 => {
     team1_slug: "tokyo",
     note: "Scorebook元データはteam0=team1(立大)の自己対戦。同じ週(第2週)の1回戦が" \
