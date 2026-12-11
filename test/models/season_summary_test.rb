@@ -62,4 +62,9 @@ class SeasonSummaryTest < ActiveSupport::TestCase
     assert_equal "東京六大学野球 1944年春季リーグ戦は、戦争のため行われなかった（1943年に連盟が解散し、1946年春季にリーグ戦が再開した）。",
       summary(season(1944, "spring"))
   end
+
+  test "1932 spring says 立教 was touring America, so the site has none of its games" do
+    assert_equal "東京六大学野球 1932年春季リーグ戦は、立教が渡米していて出場しなかった。このサイトの1937年以前の試合は立教大学野球部史による立教の試合だけなので、この季の試合はない。",
+      summary(season(1932, "spring"))
+  end
 end

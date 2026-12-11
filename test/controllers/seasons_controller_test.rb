@@ -20,6 +20,16 @@ class SeasonsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "index links 1932 spring and says 立教 was touring America" do
+    Season.create!(year: 1932, term: "spring")
+
+    get seasons_url
+
+    assert_select "li", text: /1932年春季\s*（立教は渡米のため不参加）/ do
+      assert_select "a[href=?]", season_path(1932, "spring")
+    end
+  end
+
   test "a wartime season's page says the league wasn't played" do
     Season.create!(year: 1944, term: "spring")
 

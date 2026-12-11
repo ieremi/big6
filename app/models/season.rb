@@ -46,6 +46,29 @@ class Season < ApplicationRecord
         NOT_HELD_FOR_WAR if not_held_for_war?
     end
 
+    # Seasons that were played but have no games here, because the printed
+    # source (『立教大学野球部史』, the only one before Scorebook's 1938) has
+    # only 立教's games and 立教 didn't take part. The label goes in the season
+    # list, the sentence in the season's summary.
+    ABSENT_SEASONS = {
+        [ 1932, "spring" ] => {
+            label: "立教は渡米のため不参加",
+            summary: "立教が渡米していて出場しなかった。このサイトの1937年以前の試合は立教大学野球部史による立教の試合だけなので、この季の試合はない。"
+        }
+    }.freeze
+
+    # Why the season has no games here, for the season list, or nil.
+    def no_games_label
+        return "戦争のため行われず" if not_held_for_war?
+
+        ABSENT_SEASONS.dig([ year, term ], :label)
+    end
+
+    # The same, as the sentence the season's summary gives, or nil.
+    def no_games_summary
+        not_held_reason || ABSENT_SEASONS.dig([ year, term ], :summary)
+    end
+
     # The season before this one (spring before autumn, the year's autumn before
     # the next spring), without the large Scorebook columns.
     def previous

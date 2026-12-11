@@ -24,7 +24,7 @@ class SeasonSummary
   def body
     held = @games.reject(&:not_held?)
     decided = held.select(&:decided?)
-    return @season.not_held_reason if @season.not_held_for_war? && @games.empty?
+    return @season.no_games_summary if @games.empty? && @season.no_games_summary
     return "試合の記録がない。" if @games.empty? && @season.year < Date.current.year
     return "まだ試合が行われていない。" if decided.empty?
     return printed_source_body(decided) if decided.any?(&:source_citation)
