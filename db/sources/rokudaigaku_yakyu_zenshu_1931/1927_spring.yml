@@ -1,0 +1,263 @@
+# 昭和2年（1927年）春季リーグの全試合。庄野義信 編『六大学野球全集』中巻 pp.502–554 の書き起こし。
+# 形式は ../rikkyo_yakyubushi_1981/README.md と同じ（このフォルダの README.md も参照）。
+# 試合の一覧・スコア・日付・球場は pp.502–503 の「戦績表（二十六試合）」から、
+# 先攻・後攻と回ごとの得点は各試合のページの表から。成績表（打撃・守備）はまだ書き起こしていない。
+# 立教の試合のうち、この本の回ごとの得点をまだ見ていない5試合は top / bottom / line_score を書いていない。
+source:
+  pages: "502-554"
+  # pp.502–503 のコマ（戦績表）。各試合のページは games の page。
+  ndl_url: https://dl.ndl.go.jp/pid/1181480/1/11
+  transcribed_on: 2026-12-11
+
+season:
+  year: 1927
+  term: spring
+
+notes:
+  - 戦績表に早稲田の試合はない（早稲田は渡米していて、五大学で行われた。立教大学野球部史の1927年春季の注記による）。
+  - 印刷の「A」（「5A」「00004003A」など）は、後攻が最終回の裏を行わなかったこと。line_score では x にしている。
+  - 4月30日の明法戦はノーゲーム（p.520 の記事「前日の明法戦はノーゲーム」）。戦績表の26試合には入っていない。
+  - 慶法一回戦（p.541）と慶法二回戦の初め（p.542）のページが、このスキャン（コマ30）にない（p.540 の次が p.543）。
+  - 立教の10試合は ../rikkyo_yakyubushi_1981/1927_spring.yml にもある。日付・スコアはすべて一致する。
+    回ごとの得点は、帝立一・二回戦、法立一・二回戦、慶立一回戦で照らし合わせて一致した（球場の違いは discrepancies）。
+
+# 日付の順（同じ日は戦績表の順）。round は戦績表の「第一回戦」「第二回戦」「第三回戦」と、
+# 「決勝戦」（1勝1敗などのあとの、その組の最後の試合）はその組の何試合目か。
+games:
+  - date: 1927-04-23
+    venue: 神宮
+    round: 1
+    page: 510
+    score: { meiji: 5, rikkio: 1 }
+  - date: 1927-04-23
+    venue: 中野
+    round: 1
+    page: 512
+    top: tokyo
+    bottom: hosei
+    score: { hosei: 4, tokyo: 2 }
+    line_score:
+      tokyo: "000 000 110"
+      hosei: "100 000 30x"
+  - date: 1927-04-24
+    venue: 長崎
+    round: 2
+    page: 515
+    score: { meiji: 4, rikkio: 3 }
+  - date: 1927-04-24
+    venue: 神宮
+    round: 2
+    page: 513
+    top: hosei
+    bottom: tokyo
+    score: { hosei: 8, tokyo: 1 }
+    line_score:
+      hosei: "000 104 210"
+      tokyo: "000 000 010"
+  - date: 1927-04-29
+    venue: 神宮
+    round: 1
+    page: 516
+    top: keio
+    bottom: tokyo
+    score: { keio: 15, tokyo: 0 }
+    line_score:
+      keio: "001 103 145"
+      tokyo: "000 000 000"
+  - date: 1927-04-30
+    venue: 新田
+    round: 2
+    page: 518
+    top: tokyo
+    bottom: keio
+    score: { tokyo: 2, keio: 0 }
+    line_score:
+      tokyo: "010 000 010"
+      keio: "000 000 000"
+  - date: 1927-05-01
+    venue: 神宮
+    round: 1
+    page: 519
+    top: meiji
+    bottom: hosei
+    score: { hosei: 7, meiji: 7 }
+    line_score:
+      meiji: "020 010 103"
+      hosei: "000 040 003"
+  - date: 1927-05-02
+    venue: 神宮
+    round: 3
+    page: 523
+    top: keio
+    bottom: tokyo
+    score: { keio: 3, tokyo: 2 }
+    line_score:
+      keio: "102 000 000"
+      tokyo: "000 000 020"
+  - date: 1927-05-07
+    venue: 神宮
+    round: 1
+    page: 524
+    top: rikkio
+    bottom: hosei
+    score: { rikkio: 1, hosei: 1 }
+    line_score:
+      rikkio: "001 000 00"
+      hosei: "100 000 00"
+  - date: 1927-05-07
+    venue: 駒澤
+    round: 1
+    page: 525
+    top: meiji
+    bottom: keio
+    score: { meiji: 4, keio: 2 }
+    line_score:
+      meiji: "001 001 002"
+      keio: "000 000 101"
+  - date: 1927-05-08
+    venue: 中野
+    round: 2
+    page: 530
+    top: rikkio
+    bottom: hosei
+    score: { rikkio: 4, hosei: 2 }
+    line_score:
+      rikkio: "000 020 110"
+      hosei: "000 000 110"
+  - date: 1927-05-08
+    venue: 神宮
+    round: 2
+    page: 528
+    top: meiji
+    bottom: keio
+    score: { keio: 7, meiji: 2 }
+    line_score:
+      meiji: "000 000 002"
+      keio: "000 040 03x"
+  - date: 1927-05-09
+    venue: 長崎
+    round: 3
+    page: 534
+    score: { hosei: 6, rikkio: 5 }
+  - date: 1927-05-09
+    venue: 神宮
+    round: 3
+    page: 531
+    top: meiji
+    bottom: keio
+    score: { keio: 5, meiji: 2 }
+    line_score:
+      meiji: "100 100 000"
+      keio: "200 003 00x"
+  - date: 1927-05-10
+    venue: 神宮
+    round: 4
+    page: 536
+    score: { rikkio: 4, hosei: 1 }
+  - date: 1927-05-16
+    venue: 神宮
+    round: 1
+    page: 538
+    top: rikkio
+    bottom: tokyo
+    score: { tokyo: 5, rikkio: 4 }
+    line_score:
+      rikkio: "000 400 000"
+      tokyo: "001 012 001"
+  - date: 1927-05-17
+    venue: 神宮
+    round: 2
+    page: 539
+    top: tokyo
+    bottom: rikkio
+    score: { tokyo: 1, rikkio: 0 }
+    line_score:
+      tokyo: "000 100 000"
+      rikkio: "000 000 000"
+  # 試合のページ（p.541）がスキャンにないので、先攻・後攻と回ごとの得点がわからない。
+  - date: 1927-05-17
+    venue: 中野
+    round: 1
+    page: 541
+    score: { keio: 1, hosei: 0 }
+  # 回ごとの得点の表があるはずの p.542 がスキャンにないので、p.543 の戦績（回ごとの経過、
+  # 「第二回（法0慶1）」など）から書いた。第一回は法政が先に攻めている。
+  - date: 1927-05-19
+    venue: 神宮
+    round: 2
+    page: 542
+    top: hosei
+    bottom: keio
+    score: { hosei: 5, keio: 3 }
+    line_score:
+      hosei: "000 010 130"
+      keio: "012 000 000"
+  - date: 1927-05-21
+    venue: 神宮
+    round: 1
+    page: 545
+    top: meiji
+    bottom: tokyo
+    score: { meiji: 6, tokyo: 2 }
+    line_score:
+      meiji: "102 010 020"
+      tokyo: "000 100 100"
+  - date: 1927-05-21
+    venue: 新田
+    round: 1
+    page: 547
+    top: rikkio
+    bottom: keio
+    score: { keio: 5, rikkio: 2 }
+    line_score:
+      rikkio: "001 100 000"
+      keio: "012 110 00x"
+  - date: 1927-05-23
+    venue: 駒澤
+    round: 2
+    page: 550
+    top: meiji
+    bottom: tokyo
+    score: { meiji: 6, tokyo: 0 }
+    line_score:
+      meiji: "010 203 000"
+      tokyo: "000 000 000"
+  - date: 1927-05-23
+    venue: 神宮
+    round: 2
+    page: 548
+    score: { keio: 10, rikkio: 4 }
+  - date: 1927-05-26
+    venue: 神宮
+    round: 2
+    page: 551
+    top: hosei
+    bottom: meiji
+    score: { meiji: 6, hosei: 1 }
+    line_score:
+      hosei: "000 000 100"
+      meiji: "121 010 01x"
+  - date: 1927-05-27
+    venue: 神宮
+    round: 3
+    page: 552
+    top: meiji
+    bottom: hosei
+    score: { meiji: 3, hosei: 0 }
+    line_score:
+      meiji: "101 001 000"
+      hosei: "000 000 000"
+  - date: 1927-06-08
+    venue: 神宮
+    round: 3
+    page: 554
+    top: keio
+    bottom: hosei
+    score: { keio: 2, hosei: 1 }
+    line_score:
+      keio: "000 000 101"
+      hosei: "000 100 000"
+
+discrepancies:
+  - where: games[14]
+    note: 法立決勝戦（5月10日）の球場は、この本の戦績表では神宮、立教大学野球部史では中野。
