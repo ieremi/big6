@@ -43,6 +43,9 @@
               <% @season_tags[season.id]&.each do |t| %>
                 <span class="season-tag"><%= t.label %></span>
               <% end %>
+            <% elsif season.not_held_for_war? %>
+              <%= link_to season.title, season_path(season.year, season.term) %>
+              <span class="muted">（戦争のため行われず）</span>
             <% else %>
               <span class="muted"><%= season.title %></span>
             <% end %>

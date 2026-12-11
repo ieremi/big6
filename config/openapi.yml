@@ -50,7 +50,7 @@ paths:
     get:
       operationId: listSeasons
       summary: 全シーズンの一覧
-      description: 1922年春季からの全シーズン（新しい順）。1937年以前の季の一部は、立教の試合だけを部史から載せている（1925年春季までは帝大の加盟前の季）。
+      description: 1922年春季からの全シーズン（新しい順）。1937年以前と1939〜1942年の季の一部は、立教の試合だけを部史から載せている（1925年春季までは帝大の加盟前の季）。1943年春季〜1945年秋季は戦争のためリーグ戦がなく、not_held_reason にそのことが入る。
       responses:
         "200":
           description: シーズンの配列
@@ -58,7 +58,10 @@ paths:
             application/json:
               schema:
                 type: array
-                items: { $ref: "#/components/schemas/Season" }
+                items:
+                  allOf:
+                    - $ref: "#/components/schemas/Season"
+                    - $ref: "#/components/schemas/SeasonNotHeld"
   /seasons/{year}/{term}:
     get:
       operationId: getSeason
@@ -75,6 +78,7 @@ paths:
               schema:
                 allOf:
                   - $ref: "#/components/schemas/Season"
+                  - $ref: "#/components/schemas/SeasonNotHeld"
                   - type: object
                     properties:
                       games:
@@ -453,6 +457,10 @@ components:
         year: { type: integer }
         term: { type: string, enum: [spring, autumn] }
         title: { type: string, description: "2026年秋季 など" }
+    SeasonNotHeld:
+      type: object
+      properties:
+        not_held_reason: { type: string, nullable: true, description: "リーグ戦が行われなかった季（1943年春季〜1945年秋季、戦争のため）はその理由。ほかの季は null" }
     Game:
       type: object
       properties:

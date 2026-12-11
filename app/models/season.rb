@@ -31,6 +31,21 @@ class Season < ApplicationRecord
         POINTS_SEASONS.include?([ year, term ])
     end
 
+    # The seasons with no league games because of the war: the league was
+    # dissolved in 1943 and played again from 1946 spring (『立教大学野球部史』
+    # p.157, リーグ解散). Their pages say so rather than that nothing is recorded.
+    WARTIME_YEARS = (1943..1945)
+    NOT_HELD_FOR_WAR = "戦争のため行われなかった（1943年に連盟が解散し、1946年春季にリーグ戦が再開した）。"
+
+    def not_held_for_war?
+        WARTIME_YEARS.cover?(year)
+    end
+
+    # Why the season had no league games, or nil.
+    def not_held_reason
+        NOT_HELD_FOR_WAR if not_held_for_war?
+    end
+
     # The season before this one (spring before autumn, the year's autumn before
     # the next spring), without the large Scorebook columns.
     def previous

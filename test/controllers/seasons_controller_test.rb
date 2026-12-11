@@ -10,6 +10,25 @@ class SeasonsControllerTest < ActionDispatch::IntegrationTest
     assert_match "1試合", response.body
   end
 
+  test "index links a wartime season with no games and says it wasn't played" do
+    Season.create!(year: 1944, term: "spring")
+
+    get seasons_url
+
+    assert_select "li", text: /1944年春季\s*（戦争のため行われず）/ do
+      assert_select "a[href=?]", season_path(1944, "spring")
+    end
+  end
+
+  test "a wartime season's page says the league wasn't played" do
+    Season.create!(year: 1944, term: "spring")
+
+    get season_path(1944, "spring")
+
+    assert_response :success
+    assert_select "p.game-summary", text: /戦争のため行われなかった/
+  end
+
   test "index no longer shows total attendance" do
     get seasons_url
 

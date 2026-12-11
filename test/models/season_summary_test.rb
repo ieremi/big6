@@ -55,6 +55,11 @@ class SeasonSummaryTest < ActiveSupport::TestCase
   end
 
   test "a past season without games has no record" do
-    assert_equal "東京六大学野球 1944年春季リーグ戦は、試合の記録がない。", summary(season(1944, "spring"))
+    assert_equal "東京六大学野球 1938年秋季リーグ戦は、試合の記録がない。", summary(season(1938, "autumn"))
+  end
+
+  test "a wartime season says the league wasn't played" do
+    assert_equal "東京六大学野球 1944年春季リーグ戦は、戦争のため行われなかった（1943年に連盟が解散し、1946年春季にリーグ戦が再開した）。",
+      summary(season(1944, "spring"))
   end
 end

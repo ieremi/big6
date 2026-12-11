@@ -68,7 +68,10 @@
 <h2>シーズン</h2>
 
 <h3><code>/api/v1/seasons</code></h3>
-<p>全シーズンの一覧（新しい順）。</p>
+<p>
+  全シーズンの一覧（新しい順）。1943年春季〜1945年秋季は戦争のためリーグ戦が行われず、<code>not_held_reason</code>にそのことが入ります（ほかの季は<code>null</code>）。
+  1シーズンのJSONにも同じものが入ります。
+</p>
 <%= render "sandbox", path: "/seasons" %>
 
 <h3><code>/api/v1/seasons/:year/:term</code></h3>

@@ -3,14 +3,14 @@ module Api
     class SeasonsController < BaseController
       def index
         seasons = Season.newest_first
-        render json: seasons.map { |s| season_json(s) }
+        render json: seasons.map { |s| season_json(s).merge(not_held_reason: s.not_held_reason) }
       end
 
       def show
         season = Season.find_by!(year: params[:year], term: params[:term])
         games = season.games.includes(:team0, :team1, :season).order(:played_on, :game_number)
 
-        render json: season_json(season).merge(og_image_url: api_v1_season_og_image_url(season.year, season.term), games: games.map { |g| game_json(g, include_season: false, include_id: false) })
+        render json: season_json(season).merge(not_held_reason: season.not_held_reason, og_image_url: api_v1_season_og_image_url(season.year, season.term), games: games.map { |g| game_json(g, include_season: false, include_id: false) })
       end
 
       # The same image the season page uses for og:image; label is an optional subtitle.
