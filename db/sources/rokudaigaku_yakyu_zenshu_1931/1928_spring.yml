@@ -1,0 +1,197 @@
+# 昭和3年（1928年）春季リーグの全試合。庄野義信 編『六大学野球全集』中巻 pp.678–731 の書き起こし。
+# 形式は ../rikkyo_yakyubushi_1981/README.md と同じ（このフォルダの README.md も参照）。
+# 試合の一覧・スコア・日付・球場は p.678 の「戦績表（二十一試合）」から、
+# 先攻・後攻と回ごとの得点は各試合のページの表から。成績表（打撃・守備）はまだ書き起こしていない。
+# 立教の試合のうち、この本の回ごとの得点をまだ見ていない8試合は top / bottom / line_score を書いていない。
+source:
+  pages: "678-731"
+  # p.678 のコマ（戦績表）。各試合のページは games の page。
+  ndl_url: https://dl.ndl.go.jp/pid/1181480/1/98
+  transcribed_on: 2026-12-14
+
+season:
+  year: 1928
+  term: spring
+  # 全大学の試合がそろっている（SourceGameImport はこの季を1校の試合だけの季として扱わない）。
+  complete: true
+
+notes:
+  - 戦績表に慶應の試合はない（慶應は米国遠征のため不参加。立教大学野球部史の1928年春季の注記による）。優勝順位は 明、早、立、帝、法。
+  - 印刷の「A」が数字のあとにある（「00000200A」「2A」など）ときは、後攻が最終回の裏を行わなかったこと。line_score では x にしている。
+  - 早明一回戦（p.720）の明治は「000110002A」で、九回裏の途中で試合が終わった（サヨナラ）。line_score は数字だけにしている。
+  - 早帝二回戦（p.711）の早稲田の六回は11点（表では2桁の欄。各回の和が19になる）。line_score では (11)。
+  - 立教の9試合は ../rikkyo_yakyubushi_1981/1928_spring.yml にもある。日付・球場・スコアはすべて一致する。
+    回ごとの得点は、この本で見た明立二回戦で照らし合わせて一致した。
+
+# 日付の順（同じ日はページの順）。round は戦績表の「第一回戦」「第二回戦」「第三回戦」。
+games:
+  - date: 1928-04-21
+    venue: 神宮
+    round: 1
+    page: 692
+    top: hosei
+    bottom: meiji
+    score: { meiji: 2, hosei: 0 }
+    line_score:
+      hosei: "000 000 000"
+      meiji: "000 002 00x"
+  - date: 1928-04-21
+    venue: 戸塚
+    round: 1
+    page: 694
+    score: { waseda: 7, rikkio: 2 }
+  - date: 1928-04-23
+    venue: 神宮
+    round: 2
+    page: 696
+    score: { waseda: 4, rikkio: 0 }
+  - date: 1928-04-24
+    venue: 神宮
+    round: 2
+    page: 698
+    top: meiji
+    bottom: hosei
+    score: { meiji: 7, hosei: 3 }
+    line_score:
+      meiji: "002 102 101"
+      hosei: "100 000 200"
+  - date: 1928-04-28
+    venue: 神宮
+    round: 1
+    page: 700
+    top: waseda
+    bottom: hosei
+    score: { waseda: 8, hosei: 0 }
+    line_score:
+      waseda: "122 102 000"
+      hosei: "000 000 000"
+  - date: 1928-04-28
+    venue: 戸塚
+    round: 1
+    page: 701
+    score: { rikkio: 7, tokyo: 2 }
+  - date: 1928-04-29
+    venue: 神宮
+    round: 2
+    page: 703
+    score: { rikkio: 8, tokyo: 5 }
+  - date: 1928-04-29
+    venue: 戸塚
+    round: 2
+    page: 705
+    top: hosei
+    bottom: waseda
+    score: { waseda: 24, hosei: 3 }
+    line_score:
+      hosei: "100 200 000"
+      waseda: "301 990 20x"
+  - date: 1928-05-05
+    venue: 神宮
+    round: 1
+    page: 706
+    score: { meiji: 5, rikkio: 1 }
+  - date: 1928-05-05
+    venue: 戸塚
+    round: 1
+    page: 708
+    top: waseda
+    bottom: tokyo
+    score: { waseda: 20, tokyo: 1 }
+    line_score:
+      waseda: "580 007 000"
+      tokyo: "000 000 100"
+  - date: 1928-05-06
+    venue: 駒澤
+    round: 2
+    page: 710
+    top: rikkio
+    bottom: meiji
+    score: { meiji: 8, rikkio: 2 }
+    line_score:
+      rikkio: "001 001 000"
+      meiji: "005 002 10x"
+  - date: 1928-05-06
+    venue: 神宮
+    round: 2
+    page: 711
+    top: tokyo
+    bottom: waseda
+    score: { waseda: 19, tokyo: 5 }
+    line_score:
+      tokyo: "030 000 020"
+      waseda: "120 02(11) 30x"
+  - date: 1928-05-14
+    venue: 神宮
+    round: 1
+    page: 713
+    top: meiji
+    bottom: tokyo
+    score: { meiji: 3, tokyo: 0 }
+    line_score:
+      meiji: "000 300 000"
+      tokyo: "000 000 000"
+  - date: 1928-05-14
+    venue: 中野
+    round: 1
+    page: 714
+    score: { rikkio: 0, hosei: 0 }
+  - date: 1928-05-15
+    venue: 神宮
+    round: 2
+    page: 715
+    score: { rikkio: 3, hosei: 2 }
+  - date: 1928-05-15
+    venue: 駒澤
+    round: 2
+    page: 717
+    top: tokyo
+    bottom: meiji
+    score: { meiji: 2, tokyo: 0 }
+    line_score:
+      tokyo: "000 000 000"
+      meiji: "200 000 00x"
+  - date: 1928-05-16
+    venue: 神宮
+    round: 3
+    page: 718
+    score: { rikkio: 6, hosei: 2 }
+  - date: 1928-05-19
+    venue: 神宮
+    round: 1
+    page: 720
+    top: waseda
+    bottom: meiji
+    score: { meiji: 4, waseda: 3 }
+    line_score:
+      waseda: "000 100 002"
+      meiji: "000 110 002"
+  - date: 1928-05-20
+    venue: 神宮
+    round: 2
+    page: 726
+    top: meiji
+    bottom: waseda
+    score: { meiji: 9, waseda: 0 }
+    line_score:
+      meiji: "130 100 220"
+      waseda: "000 000 000"
+  - date: 1928-05-23
+    venue: 神宮
+    round: 1
+    page: 729
+    top: tokyo
+    bottom: hosei
+    score: { tokyo: 11, hosei: 6 }
+    line_score:
+      tokyo: "040 000 043"
+      hosei: "120 100 200"
+  - date: 1928-05-25
+    venue: 神宮
+    round: 2
+    page: 731
+    top: hosei
+    bottom: tokyo
+    score: { tokyo: 10, hosei: 7 }
+    line_score:
+      hosei: "010 004 002"
+      tokyo: "030 011 41x"
