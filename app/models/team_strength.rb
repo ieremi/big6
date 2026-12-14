@@ -56,7 +56,7 @@ class TeamStrength
 
   # Whether there is anything to chart: a season of the league's own games with a result.
   def applicable?
-    games.any? && games.none?(&:source_citation)
+    games.any? && !Season.only_one_club?(games)
   end
 
   # Whether every one of the last PAST_SEASONS seasons has games of the league's

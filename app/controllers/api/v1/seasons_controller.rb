@@ -22,9 +22,9 @@ module Api
 
       def standings
         season = Season.find_by!(year: params[:year], term: params[:term])
-        return render(json: printed_standings_json(season)) if season.source_standings
+        return render(json: printed_standings_json(season)) if season.printed_standings
         # Only one club's games and no printed table: no standings to give.
-        return render(json: []) if season.from_printed_sources?
+        return render(json: []) if season.only_one_club?
 
         standings = Standings.new(season)
         team_stats = TeamStats.new(season).rows.index_by(&:university)
@@ -61,11 +61,11 @@ module Api
       end
 
       # A season taken from a club's history has only that club's games, so its
-      # rows are the printed 勝敗表 (Season#source_standings), in the printed
+      # rows are the printed 勝敗表 (Season#printed_standings), in the printed
       # order, with the figures the table has and the source; runs and
       # attendance aren't known.
       def printed_standings_json(season)
-        table = season.source_standings
+        table = season.printed_standings
         universities = University.where(slug: table["rows"].map { |row| row["university"] }).index_by(&:slug)
         table["rows"].map do |row|
           {

@@ -25,14 +25,14 @@ module SeoHelper
   # Every university's place, 勝ち点 and record.
   # For a season taken from a club's history, from the printed table.
   def standings_meta_description(season, standings)
-    if (table = season.source_standings)
+    if (table = season.printed_standings)
       names = University.where(slug: table["rows"].map { |row| row["university"] }).index_by(&:slug)
       rows = table["rows"].map do |row|
         "#{names[row["university"]]&.short_name} #{row["wins"]}勝#{row["losses"]}敗#{"#{row["draws"]}分" if row["draws"].to_i.positive?}"
       end
       return "東京六大学野球 #{season.title}の勝敗表（#{table["citation"]}より）。#{rows.join("、")}"
     end
-    return "東京六大学野球 #{season.title}の順位表。このサイトにある試合は一部で、出典に勝敗表がないため順位表は載せていない。" if season.from_printed_sources?
+    return "東京六大学野球 #{season.title}の順位表。このサイトにある試合は一部で、出典に勝敗表がないため順位表は載せていない。" if season.only_one_club?
 
     table = standings.rows.map do |row|
       "#{row.rank}位 #{row.university.short_name}（勝ち点#{row.points}、#{row.wins}勝#{row.losses}敗#{"#{row.draws}分" if row.draws.positive?}）"

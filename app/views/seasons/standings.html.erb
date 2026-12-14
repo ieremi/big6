@@ -6,9 +6,9 @@
 
 <%= render "seasons/heading", season: @season, heading: @heading, current: :standings %>
 
-<% if @season.source_standings %>
+<% if @season.printed_standings %>
   <%= render "seasons/printed_standings", season: @season %>
-<% elsif @season.from_printed_sources? %>
+<% elsif @season.only_one_club? %>
   <%# Only one club's games, from its history, and no 勝敗表 there: a table worked out from them would be wrong. %>
   <p class="muted">
     この季の試合は、このサイトには<%= link_to "一部しかありません", season_path(@season.year, @season.term) %>。

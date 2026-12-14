@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -136,6 +136,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_000001) do
     t.string "playoff"
     t.bigint "scorebook_game_id"
     t.bigint "season_id", null: false
+    t.jsonb "source_also"
     t.text "source_citation"
     t.jsonb "source_notes"
     t.text "source_remark"

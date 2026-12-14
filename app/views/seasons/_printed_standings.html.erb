@@ -1,5 +1,5 @@
-<%# The 勝敗表 of a season whose games come from a printed source (Season#source_standings), as printed there: the site has only one club's games of the season, so the table isn't worked out from them. %>
-<% table = season.source_standings
+<%# The 勝敗表 of a season whose games come from a printed source (Season#printed_standings), as printed there: the site has only one club's games of the season, so the table isn't worked out from them. %>
+<% table = season.printed_standings
    universities = University.where(slug: table["opponents"]).index_by(&:slug)
    with_points = table["rows"].any? { |row| row["points"] } %>
 <p class="muted">

@@ -76,12 +76,24 @@ class Season < ApplicationRecord
         Season.select(:id, :year, :term).find_by(year: year_before, term: term_before)
     end
 
-    # A season whose games come from a printed source (SourceGameImport), such
-    # as a club's history with only that club's games: the site doesn't have
-    # all of its games, so nothing is worked out from them as if it did
-    # (standings, tags, title odds).
-    def from_printed_sources?
-        games.where.not(source_citation: nil).exists?
+    # Whether games (a season's) are only one club's, from its history (a printed
+    # source, SourceGameImport): one university is in every game. The site then
+    # doesn't have all of the season's games, so nothing is worked out from them as
+    # if it did (standings, tags, title odds). A season taken whole from a book
+    # of every club's games (『六大学野球全集』) is not: it is worked out like any.
+    def self.only_one_club?(games)
+        games.any?(&:source_citation) && games.map { |game| [ game.team0_id, game.team1_id ] }.reduce(:&).any?
+    end
+
+    # The same for this season's games.
+    def only_one_club?
+        Season.only_one_club?(games.select(:id, :team0_id, :team1_id, :source_citation).to_a)
+    end
+
+    # The printed 勝敗表 (SourceGameImport) when the site has only one club's
+    # games, so its standings are the book's, not worked out from them; else nil.
+    def printed_standings
+        source_standings if only_one_club?
     end
 
     def finished?

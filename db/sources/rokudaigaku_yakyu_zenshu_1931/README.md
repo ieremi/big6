@@ -18,5 +18,14 @@
 
 ## サイトへの取り込み
 
-まだ取り込んでいない。立教の試合は部史（`../rikkyo_yakyubushi_1981`）からすでに入っており、`SourceGameImport` はそのまま取り込むと出典を上書きしてしまう。
-また、全試合がそろった季は、1校の試合だけの季（`Season#from_printed_sources?`）とは扱いを変える必要がある。
+各ファイルの `season.complete: true` は、その季の全試合がそろっていることを示す。`SourceGameImport` はこれを見て、次のように取り込む。
+
+- 立教の試合は部史（`../rikkyo_yakyubushi_1981`）からすでに入っていれば、部史の数字と出典をそのまま残し、この本を「この試合は…にもある」として加える。この本と部史の食い違い（`discrepancies`）も、その試合に加える。
+- 先攻・後攻がわからない試合（ページがスキャンにない慶法一回戦など）も、スコアだけで入れる。
+- 全大学の試合がある季は、1校の試合だけの季とは違い、順位表などを試合から数える。
+
+取り込みは、部史の同じ季を取り込んだあとに行う。
+
+```sh
+FILE='db/sources/rokudaigaku_yakyu_zenshu_1931/*.yml' bin/rails runner script/big6/import_source_game.rb
+```

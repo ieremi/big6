@@ -3,7 +3,8 @@
 # Running it again updates the same games.
 #
 # With DATE, the one game of FILE on that day. Without it, every game of FILE
-# that has a line score, and the season's printed standings; FILE may be a
+# that has a line score (every game, in a file of a whole season: season.complete),
+# and the season's printed standings; FILE may be a
 # glob, e.g. every file of a book. The seasons must exist (db/seeds.rb).
 #
 # Run with: FILE=db/sources/rikkyo_yakyubushi_1981/1924_autumn.yml DATE=1924-09-24 \

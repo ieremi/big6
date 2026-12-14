@@ -52,7 +52,7 @@ class PrintedSourceSeasonsTest < ActionDispatch::IntegrationTest
   end
 
   test "works out no tags and no title odds from such a season's games" do
-    assert @season.from_printed_sources?
+    assert @season.only_one_club?
     assert_empty SeasonTags.new(@season).tags
     assert_nil ChampionshipOdds.around(Game.find_by!(game_number: 3))
   end
@@ -67,5 +67,23 @@ class PrintedSourceSeasonsTest < ActionDispatch::IntegrationTest
 
     get "/api/v1/seasons/1926/spring/standings"
     assert_equal [], response.parsed_body
+  end
+
+  test "a season with every club's games from a book is worked out from them, not the printed table" do
+    gamma = University.create!(name: "Gamma University", short_name: "ガ大", slug: "gamma", position: 30)
+    [ @alpha, @beta ].each_with_index do |side, i|
+      Game.create!(season: @season, team0: side, team1: gamma, played_on: Date.new(1926, 5, 1 + i), game_number: 1,
+        team0_score: 5, team1_score: 0, game_status: "試合終了", source_citation: "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.400")
+    end
+    assert_not @season.only_one_club?
+    assert_nil @season.printed_standings
+
+    get standings_season_url(1926, "spring")
+    assert_response :success
+    assert_no_match CITATION, response.body
+
+    get season_url(1926, "spring")
+    assert_no_match "試合だけがある", response.body
+    assert_match "全5試合が行われた。", response.body
   end
 end

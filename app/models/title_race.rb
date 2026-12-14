@@ -225,7 +225,7 @@ class TitleRace
 
   def compute
     return nil if season.points_season? # no 勝ち点 cards to count through
-    return nil if @games.empty? || @games.any?(&:source_citation)
+    return nil if @games.empty? || Season.only_one_club?(@games)
 
     teams = @games.flat_map { |game| [ game.team0, game.team1 ] }.uniq.sort_by(&:position)
     index = teams.each_with_index.to_h { |team, i| [ team.id, i ] }

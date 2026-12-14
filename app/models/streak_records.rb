@@ -71,7 +71,7 @@ class StreakRecords
 
   # Whether the season is one the runs are counted over.
   def applicable?
-    (@season.ranked? || @season.points_season?) && !@season.from_printed_sources?
+    (@season.ranked? || @season.points_season?) && !@season.only_one_club?
   end
 
   # Whether the places and wins less losses are counted: the season over, or
@@ -143,7 +143,7 @@ class StreakRecords
   # card's winner by pair (in a points season, its 勝ち越し); nil without all 15 cards.
   def self.facts_of(season, games, universities)
     league = games.select(&:counted_in_stats)
-    return nil if league.any?(&:source_citation)
+    return nil if Season.only_one_club?(league)
     return nil unless league.map { |game| [ game.team0_id, game.team1_id ].sort }.uniq.size == StandingsOrders::CARDS
 
     rows = Standings.new(season, games: league, universities: universities).rows

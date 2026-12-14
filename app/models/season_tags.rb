@@ -48,7 +48,7 @@ class SeasonTags
     return [] if season_games.empty?
     return [] unless @season.finished?
     # Only one club's games, from its history: tags would be about those alone.
-    return [] if season_games.any?(&:source_citation)
+    return [] if Season.only_one_club?(season_games)
 
     [
       tokyo_won_a_point,

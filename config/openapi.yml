@@ -485,6 +485,18 @@ components:
               type: array
               items: { type: string }
               description: "出典の中でこの試合について食い違うところ（成績表の列の合計が合計行と合わない、回ごとの得点の合計など）。値は印刷のまま。なければ空"
+            also:
+              type: array
+              items:
+                type: object
+                properties:
+                  citation: { type: string, description: "書誌" }
+                  url: { type: string, nullable: true, description: "出典の所在" }
+                  agrees:
+                    type: array
+                    items: { type: string, enum: [日付, スコア, 球場, 回ごとの得点] }
+                    description: "citation の刊行物とこの刊行物とで同じだった項目。両方にある項目だけを比べる"
+              description: "同じ試合が載っているほかの刊行物（立教の試合の『六大学野球全集』など）。値は citation の刊行物のもの。なければ空"
     GameSide:
       type: object
       properties:

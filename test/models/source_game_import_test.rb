@@ -65,7 +65,7 @@ class SourceGameImportTest < ActiveSupport::TestCase
     assert_equal %w[waseda keio meiji rikkio hosei], table["rows"].map { |row| row["university"] }
     assert_equal({ "university" => "rikkio", "games" => 8, "wins" => 2, "losses" => 6, "draws" => 0, "points" => nil, "average" => ".250",
       "cells" => { "waseda" => "0", "keio" => "0", "meiji" => "0", "rikkio" => "：", "hosei" => "2" } }, table["rows"][3])
-    assert @season.from_printed_sources?
+    assert @season.only_one_club?
   end
 
   test "imports both games printed on one day and a playoff, and refuses to pick one of the day's two by date" do
@@ -118,5 +118,41 @@ class SourceGameImportTest < ActiveSupport::TestCase
 
     assert_equal "雨のため七回コールドゲーム", game.source_remark
     assert_nil SourceGameImport.call(file, played_on: Date.new(1929, 5, 12)).source_remark
+  end
+  test "fills in a season from a book of every club's games, keeping the games already taken from the club's history" do
+    season = Season.create!(year: 1927, term: "spring")
+    University.create!(name: "Meiji University", short_name: "明大", slug: "meiji", position: 15)
+    tokyo = University.create!(name: "Tokyo University", short_name: "東大", slug: "tokyo", position: 17)
+    SourceGameImport.season(Rails.root.join("db/sources/rikkyo_yakyubushi_1981/1927_spring.yml"))
+    assert season.only_one_club?
+
+    games, skipped = SourceGameImport.season(Rails.root.join("db/sources/rokudaigaku_yakyu_zenshu_1931/1927_spring.yml"))
+
+    assert_equal [ 26, [] ], [ games.size, skipped ]
+    assert_equal 26, Game.where(season: season).count
+    assert_not season.only_one_club?
+
+    # 立教's 法政決勝 (5/10): the history's figures and citation, the 全集 as well, and where they disagree.
+    rikkyo_game = Game.find_by!(season: season, played_on: Date.new(1927, 5, 10))
+    assert_match "立教大学野球部史", rikkyo_game.source_citation
+    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.536" ], rikkyo_game.source_also.map { |source| source["citation"] }
+    assert_match "中野", rikkyo_game.source_notes.last
+    assert_equal %w[日付 スコア], rikkyo_game.source_also.first["agrees"] # no line score read in the 全集; its 球場 differs
+    both = Game.find_by!(season: season, played_on: Date.new(1927, 5, 8)) # 法立2回戦: its line score in both
+    assert_equal %w[日付 スコア 球場 回ごとの得点], both.source_also.first["agrees"]
+
+    # Not 立教's: from the 全集, cited by its page.
+    other = Game.find_by!(season: season, played_on: Date.new(1927, 4, 23), team0: tokyo)
+    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.512", 2, 4 ], [ other.source_citation, other.team0_score, other.team1_score ]
+
+    # 慶法1回戦: its page is missing from the scan, so no line score, sides as the score lists them.
+    unknown = Game.find_by!(season: season, played_on: Date.new(1927, 5, 17), team0: @keio)
+    assert_equal [ @hosei, 1, 0 ], [ unknown.team1, unknown.team0_score, unknown.team1_score ]
+    assert_empty GameScoreboard.new(unknown).innings.to_a
+
+    # Again: nothing doubled.
+    SourceGameImport.season(Rails.root.join("db/sources/rokudaigaku_yakyu_zenshu_1931/1927_spring.yml"))
+    assert_equal 26, Game.where(season: season).count
+    assert_equal 1, rikkyo_game.reload.source_also.size
   end
 end

@@ -143,11 +143,15 @@
 <% if @game.source_citation.present? %>
   <p class="muted">
     出典：<%= @game.source_url.present? ? link_to(@game.source_citation, @game.source_url, target: "_blank", rel: "noopener noreferrer") : @game.source_citation %>
+    <%# Another book with the same game (SourceGameImport#also_in_this_book); the figures above are the first's. %>
+    <% Array(@game.source_also).each do |source| %>
+      <br>この試合は<%= source["url"].present? ? link_to(source["citation"], source["url"], target: "_blank", rel: "noopener noreferrer") : source["citation"] %>にも<%= source["agrees"].present? ? "あり、#{source["agrees"].join("・")}は両方で同じ。" : "ある。" %>
+    <% end %>
   </p>
-  <%# Where the book disagrees with itself about this game (SourceGameImport#notes): the figures above are as printed. %>
+  <%# Where the book disagrees with itself, or with another book, about this game (SourceGameImport#notes): the figures above are as printed. %>
   <% if @game.source_notes.present? %>
     <div class="muted source-notes">
-      <p>出典の中で食い違うところ（数字は印刷のまま載せています）：</p>
+      <p>出典で食い違うところ（数字は印刷のまま載せています）：</p>
       <ul>
         <% @game.source_notes.each do |note| %><li><%= note %></li><% end %>
       </ul>

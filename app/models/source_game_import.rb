@@ -10,12 +10,20 @@
 # scores give only names. Running it again updates the same game.
 #
 # A club's history has only that club's games, so a season imported this way
-# is partial (Season#from_printed_sources?): its standings are the printed
-# table (Season#source_standings), not worked out from the games.
+# is partial (Season#only_one_club?): its standings are the printed table
+# (Season#printed_standings), not worked out from the games.
+#
+# A book of every club's games (『六大学野球全集』, whose files say
+# season.complete) fills in the season's other games. A game already taken
+# from another book (立教's, from its history) keeps that book's figures and
+# citation, and gets this one in source_also, so the game page names both. A
+# game whose sides aren't known (its page missing from the scan) is still
+# added, so the season is whole, without a line score.
 class SourceGameImport
   # The book each directory of db/sources transcribes, as it is cited.
   CITATIONS = {
-    "rikkyo_yakyubushi_1981" => "立教大学野球部 編『立教大学野球部史』（1981年）"
+    "rikkyo_yakyubushi_1981" => "立教大学野球部 編『立教大学野球部史』（1981年）",
+    "rokudaigaku_yakyu_zenshu_1931" => "庄野義信 編『六大学野球全集』中巻（改造社、1931年）"
   }.freeze
 
   # path: a transcription file, e.g. db/sources/rikkyo_yakyubushi_1981/1924_autumn.yml.
@@ -47,7 +55,7 @@ class SourceGameImport
   end
 
   def season
-    added, skipped = @data["games"].partition { |entry| entry["top"] && entry["bottom"] }
+    added, skipped = @data["games"].partition { |entry| sides_known?(entry) || complete? }
     games = added.map { |entry| import(entry) }
     find_season.update!(source_standings: standings) if @data["standings"]
     [ games, skipped.map { |entry| entry["date"] } ]
@@ -67,27 +75,83 @@ class SourceGameImport
 
   def import(entry)
     played_on = entry["date"]
-    raise ArgumentError, "#{@path}: the game on #{played_on} has no line score, so its home and away sides aren't known" unless entry["top"] && entry["bottom"]
+    raise ArgumentError, "#{@path}: the game on #{played_on} has no line score, so its home and away sides aren't known" unless sides_known?(entry) || complete?
 
     season = find_season
-    top = University.find_by!(slug: entry["top"])
-    bottom = University.find_by!(slug: entry["bottom"])
+    # Sides unknown: in the order the file gives the score.
+    top, bottom = (sides_known?(entry) ? entry.values_at("top", "bottom") : entry["score"].keys).map { |slug| University.find_by!(slug: slug) }
 
-    game = Game.find_or_initialize_by(season: season, played_on: played_on, team0: top, team1: bottom)
+    pair = [ top.id, bottom.id ]
+    game = Game.find_by(season: season, played_on: played_on, team0_id: pair, team1_id: pair)
+    return also_in_this_book(game, entry) if game && !game.source_citation.to_s.start_with?(book)
+
+    game ||= Game.new(season: season, played_on: played_on)
     game.update!(
+      team0: top,
+      team1: bottom,
       game_number: entry["round"] || next_round(game, top, bottom),
       playoff: entry["playoff"],
       counted_in_stats: !entry["playoff"],
-      team0_score: entry.dig("score", entry["top"]),
-      team1_score: entry.dig("score", entry["bottom"]),
+      team0_score: entry.dig("score", top.slug),
+      team1_score: entry.dig("score", bottom.slug),
       game_status: "試合終了",
-      source_citation: citation,
+      source_citation: citation(entry),
       source_url: @data.dig("source", "ndl_url"),
       source_scoreboard: scoreboard(entry),
       source_notes: notes(entry).presence,
       source_remark: entry["note"]
     )
     game
+  end
+
+  # A game the site has from another source: this book only adds its citation
+  # (Game#source_also), with what the two have the same (agrees: 日付 always,
+  # since that is how the game is found, then スコア, 球場 and 回ごとの得点 where
+  # this book gives them), and its notes of discrepancies, which the game page
+  # shows. A Scorebook game is left alone.
+  def also_in_this_book(game, entry)
+    return game if game.source_citation.blank?
+
+    also = Array(game.source_also).reject { |source| source["citation"].start_with?(book) }
+    game.update!(
+      source_also: also + [ { "citation" => citation(entry), "url" => @data.dig("source", "ndl_url"), "agrees" => agreements(game, entry) } ],
+      source_notes: (Array(game.source_notes) + notes(entry)).uniq.presence
+    )
+    game
+  end
+
+  # What this book's entry has the same as the game: 日付, スコア, 球場 and
+  # 回ごとの得点 (both sides, inning by inning), each only where both have it.
+  def agreements(game, entry)
+    board = game.source_scoreboard || {}
+    score = entry["score"] || {}
+    agrees = [ "日付" ]
+    agrees << "スコア" if score[game.team0.slug] == game.team0_score && score[game.team1.slug] == game.team1_score
+    agrees << "球場" if entry["venue"].present? && entry["venue"] == board["stadium"]
+    agrees << "回ごとの得点" if entry["line_score"] && same_innings?(game, entry, board)
+    agrees
+  end
+
+  def same_innings?(game, entry, board)
+    { "Top" => game.team0.slug, "Bottom" => game.team1.slug }.all? do |half, slug|
+      innings = self.class.innings(entry.dig("line_score", slug).to_s).map { |runs| runs == "x" ? "X" : runs }
+      printed = (1..).lazy.map { |inning| board["runs#{inning}#{half}"] }.take_while(&:itself).to_a
+      innings.any? && innings == printed
+    end
+  end
+
+  def sides_known?(entry)
+    entry["top"] && entry["bottom"]
+  end
+
+  # Whether the file has every game of its season (season.complete), not
+  # only one club's.
+  def complete?
+    @data.dig("season", "complete") == true
+  end
+
+  def book
+    CITATIONS.fetch(@path.dirname.basename.to_s)
   end
 
   # The notes of the file's discrepancies about this game (where: games[i] or
@@ -129,12 +193,13 @@ class SourceGameImport
         "cells" => opponents.zip(row[1, opponents.size]).to_h
       }
     end
-    { "citation" => citation, "url" => @data.dig("source", "ndl_url"), "opponents" => opponents, "self_mark" => table["self_mark"], "rows" => rows }
+    { "citation" => citation(nil), "url" => @data.dig("source", "ndl_url"), "opponents" => opponents, "self_mark" => table["self_mark"], "rows" => rows }
   end
 
-  def citation
-    book = CITATIONS.fetch(@path.dirname.basename.to_s)
-    pages = @data.dig("source", "pages").to_s
+  # The book and its pages: the game's own page where the file gives one,
+  # else the file's.
+  def citation(entry)
+    pages = (entry&.dig("page") || @data.dig("source", "pages")).to_s
     "#{book}#{pages.match?(/\D/) ? "pp." : "p."}#{pages.tr("-", "–")}"
   end
 
@@ -143,7 +208,7 @@ class SourceGameImport
   def scoreboard(entry)
     detail = { "stadium" => entry["venue"] }
     { "Top" => entry["top"], "Bottom" => entry["bottom"] }.each do |half, team|
-      self.class.innings(entry.dig("line_score", team)).each.with_index(1) do |runs, inning|
+      self.class.innings(entry.dig("line_score", team).to_s).each.with_index(1) do |runs, inning|
         detail["runs#{inning}#{half}"] = runs == "x" ? "X" : runs
       end
 
