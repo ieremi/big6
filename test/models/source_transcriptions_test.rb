@@ -20,6 +20,13 @@ class SourceTranscriptionsTest < ActiveSupport::TestCase
     name = path.delete_prefix(Rails.root.join("db/sources/").to_s)
     known = Array(data["discrepancies"]).map { |d| d["where"] }
 
+    # The notes are shown on the game page, where a file's own index (games[6]) means nothing.
+    test "#{name}: no discrepancy note points at the file's own entries" do
+      Array(data["discrepancies"]).each do |discrepancy|
+        assert_no_match(/games\[\d+\]/, discrepancy["note"], "#{name}: #{discrepancy["where"]}")
+      end
+    end
+
     test "#{name}: every game is of the season, between two of the six, and the line scores add up to the scores" do
       data["games"].each_with_index do |game, i|
         assert_equal data.dig("season", "year"), game["date"].year, "games[#{i}]"

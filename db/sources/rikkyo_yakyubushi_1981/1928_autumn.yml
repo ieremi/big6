@@ -630,7 +630,7 @@ season_batting:
 # 原本どうしで食い違うところ。値は印刷のまま書き起こしてあり、どちらが正しいかはわからない。
 discrepancies:
   - where: games[9].date
-    note: 帝大1回戦の日付。戦績では十月十七日で、法政1回戦（games[6]）と同じ日になっている。
+    note: 帝大1回戦の日付。戦績では十月十七日で、法政1回戦と同じ日になっている。
   - where: games[4].totals.rikkio
     note: 明治1回戦の立教の打数。選手の打数の合計は33、合計行は38。ほかの列は合う。
   - where: games[4].totals.meiji
