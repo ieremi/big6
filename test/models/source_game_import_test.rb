@@ -15,7 +15,7 @@ class SourceGameImportTest < ActiveSupport::TestCase
 
     assert_equal [ @season, @rikkio, @hosei, 7, 2, 1, "finished" ],
       [ game.season, game.team0, game.team1, game.team0_score, game.team1_score, game.game_number, game.game_status ]
-    assert_equal "立教大学野球部 編『立教大学野球部史』（1981年）pp.29–31", game.source_citation
+    assert_equal "立教大学野球部 編『立教大学野球部史』（1981年）pp. 29–31", game.source_citation
     assert_equal "https://dl.ndl.go.jp/pid/12172714/1/37", game.source_url
     assert_nil game.scorebook_game_id
   end
@@ -61,7 +61,7 @@ class SourceGameImportTest < ActiveSupport::TestCase
     assert_equal 8, games.size
     assert_empty skipped
     table = @season.reload.source_standings
-    assert_equal "立教大学野球部 編『立教大学野球部史』（1981年）pp.29–31", table["citation"]
+    assert_equal "立教大学野球部 編『立教大学野球部史』（1981年）pp. 29–31", table["citation"]
     assert_equal %w[waseda keio meiji rikkio hosei], table["rows"].map { |row| row["university"] }
     assert_equal({ "university" => "rikkio", "games" => 8, "wins" => 2, "losses" => 6, "draws" => 0, "points" => nil, "average" => ".250",
       "cells" => { "waseda" => "0", "keio" => "0", "meiji" => "0", "rikkio" => "：", "hosei" => "2" } }, table["rows"][3])
@@ -135,7 +135,7 @@ class SourceGameImportTest < ActiveSupport::TestCase
     # 立教's 法政決勝 (5/10): the history's figures and citation, the 全集 as well, and where they disagree.
     rikkyo_game = Game.find_by!(season: season, played_on: Date.new(1927, 5, 10))
     assert_match "立教大学野球部史", rikkyo_game.source_citation
-    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.536" ], rikkyo_game.source_also.map { |source| source["citation"] }
+    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p. 536" ], rikkyo_game.source_also.map { |source| source["citation"] }
     assert_match "中野", rikkyo_game.source_notes.last
     assert_equal %w[日付 スコア], rikkyo_game.source_also.first["agrees"] # no line score read in the 全集; its 球場 differs
     both = Game.find_by!(season: season, played_on: Date.new(1927, 5, 8)) # 法立2回戦: its line score in both
@@ -143,7 +143,7 @@ class SourceGameImportTest < ActiveSupport::TestCase
 
     # Not 立教's: from the 全集, cited by its page.
     other = Game.find_by!(season: season, played_on: Date.new(1927, 4, 23), team0: tokyo)
-    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.512", 2, 4 ], [ other.source_citation, other.team0_score, other.team1_score ]
+    assert_equal [ "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p. 512", 2, 4 ], [ other.source_citation, other.team0_score, other.team1_score ]
 
     # 慶法1回戦: its page is missing from the scan, so no line score, sides as the score lists them.
     unknown = Game.find_by!(season: season, played_on: Date.new(1927, 5, 17), team0: @keio)

@@ -1,6 +1,6 @@
 # A printed source's season with one game whose line score it gives and one
 # whose it doesn't, and no 勝敗表, for SourceGameImportTest (the real files
-# have no such game left since 1928 spring's were completed from pp.56–57).
+# have no such game left since 1928 spring's were completed from pp. 56–57).
 # In a directory named for the book, as the importer cites by it.
 source:
   pages: "54-55"

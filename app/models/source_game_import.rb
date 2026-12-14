@@ -202,7 +202,7 @@ class SourceGameImport
   # else the file's.
   def citation(entry)
     pages = (entry&.dig("page") || @data.dig("source", "pages")).to_s
-    "#{book}#{pages.match?(/\D/) ? "pp." : "p."}#{pages.tr("-", "–")}"
+    "#{book}#{pages.match?(/\D/) ? "pp. " : "p. "}#{pages.tr("-", "–")}"
   end
 
   # Scorebook's keys: runs per inning as strings, "X" for a bottom half not

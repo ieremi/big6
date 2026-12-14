@@ -248,20 +248,20 @@ class MatchupsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "game page cites the printed source of a game taken from one, and shows its line score" do
-    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）pp.29–31", source_url: "https://dl.ndl.go.jp/pid/12172714/1/37",
+    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）pp. 29–31", source_url: "https://dl.ndl.go.jp/pid/12172714/1/37",
       source_scoreboard: { "stadium" => "池袋", "runs1Top" => "1", "runs1Bottom" => "0", "runs9Top" => "0", "runs9Bottom" => "1" })
 
     get matchup_game_url("alpha", "beta", 2026, "spring", 1)
 
     assert_response :success
-    assert_select "a[href=?]", "https://dl.ndl.go.jp/pid/12172714/1/37", text: "立教大学野球部 編『立教大学野球部史』（1981年）pp.29–31"
+    assert_select "a[href=?]", "https://dl.ndl.go.jp/pid/12172714/1/37", text: "立教大学野球部 編『立教大学野球部史』（1981年）pp. 29–31"
     assert_select "table.scoreboard-table"
     assert_match "池袋", response.body
     assert_select ".source-notes", 0 # nothing the book disagrees with itself about
   end
 
   test "game page lists where the printed source disagrees with itself about the game" do
-    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）p.70", source_notes: [ "法政2回戦の法政の回ごとの得点の合計は13、印刷は12。" ])
+    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）p. 70", source_notes: [ "法政2回戦の法政の回ごとの得点の合計は13、印刷は12。" ])
 
     get matchup_game_url("alpha", "beta", 2026, "spring", 1)
 
@@ -269,7 +269,7 @@ class MatchupsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "game page says what the printed source tells of how the game went" do
-    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）p.63", source_remark: "雨のため七回コールドゲーム")
+    @game.update!(source_citation: "立教大学野球部 編『立教大学野球部史』（1981年）p. 63", source_remark: "雨のため七回コールドゲーム")
 
     get matchup_game_url("alpha", "beta", 2026, "spring", 1)
 

@@ -33,7 +33,7 @@ class Season < ApplicationRecord
 
     # The seasons with no league games because of the war: the league was
     # dissolved in 1943 and played again from 1946 spring (『立教大学野球部史』
-    # p.157, リーグ解散). Their pages say so rather than that nothing is recorded.
+    # p. 157, リーグ解散). Their pages say so rather than that nothing is recorded.
     WARTIME_YEARS = (1943..1945)
     NOT_HELD_FOR_WAR = "戦争のため行われなかった（1943年に連盟が解散し、1946年春季にリーグ戦が再開した）。"
 

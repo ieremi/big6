@@ -4,7 +4,7 @@ require "test_helper"
 # that club's games are on the site, so its standings are the printed table,
 # and nothing is worked out from its games as if they were all of them.
 class PrintedSourceSeasonsTest < ActionDispatch::IntegrationTest
-  CITATION = "立教大学野球部 編『立教大学野球部史』（1981年）pp.38–42".freeze
+  CITATION = "立教大学野球部 編『立教大学野球部史』（1981年）pp. 38–42".freeze
   URL = "https://dl.ndl.go.jp/pid/12172714/1/42".freeze
 
   setup do
@@ -73,7 +73,7 @@ class PrintedSourceSeasonsTest < ActionDispatch::IntegrationTest
     gamma = University.create!(name: "Gamma University", short_name: "ガ大", slug: "gamma", position: 30)
     [ @alpha, @beta ].each_with_index do |side, i|
       Game.create!(season: @season, team0: side, team1: gamma, played_on: Date.new(1926, 5, 1 + i), game_number: 1,
-        team0_score: 5, team1_score: 0, game_status: "試合終了", source_citation: "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p.400")
+        team0_score: 5, team1_score: 0, game_status: "試合終了", source_citation: "庄野義信 編『六大学野球全集』中巻（改造社、1931年）p. 400")
     end
     assert_not @season.only_one_club?
     assert_nil @season.printed_standings
