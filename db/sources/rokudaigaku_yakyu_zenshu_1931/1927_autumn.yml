@@ -1,0 +1,381 @@
+# 昭和2年（1927年）秋季リーグの全試合。庄野義信 編『六大学野球全集』中巻 pp.570–666 の書き起こし。
+# 形式は ../rikkyo_yakyubushi_1981/README.md と同じ（このフォルダの README.md も参照）。
+# 試合の一覧・スコア・日付・球場は p.570 の「戦績表（四十二試合）」から、
+# 先攻・後攻と回ごとの得点は各試合のページの表から。成績表（打撃・守備）はまだ書き起こしていない。
+# 立教の試合のうち、この本の回ごとの得点をまだ見ていない13試合は top / bottom / line_score を書いていない。
+source:
+  pages: "570-666"
+  # p.570 のコマ（戦績表）。各試合のページは games の page。
+  ndl_url: https://dl.ndl.go.jp/pid/1181480/1/44
+  transcribed_on: 2026-12-14
+
+season:
+  year: 1927
+  term: autumn
+
+notes:
+  - 戦績表の優勝順位は 明、慶、早、帝、法、立。
+  - 印刷の「A」が数字のあとにある（「00202001A」「5A」など）ときは、後攻が最終回の裏を行わなかったこと。line_score では x にしている。
+  - 明帝一回戦（p.601）の明治は「00000000001A」で、十一回裏の途中で試合が終わった（サヨナラ）。line_score は数字だけにしている。
+  - 早法一回戦（p.603）は八回までのコールドゲーム。表の九回の欄は「×」、早稲田は「03000022A」。
+  - 立教の14試合は ../rikkyo_yakyubushi_1981/1927_autumn.yml にもある。日付・球場・スコアはすべて一致する。
+    回ごとの得点は、この本で見た慶立二回戦で照らし合わせて一致した。
+
+# 日付の順（同じ日は戦績表の順）。round は戦績表の「第一回戦」「第二回戦」…と、
+# 「決勝戦」（1勝1敗などのあとの、その組の最後の試合）はその組の何試合目か。
+games:
+  - date: 1927-09-21
+    venue: 神宮
+    round: 1
+    page: 579
+    score: { keio: 10, rikkio: 1 }
+  - date: 1927-09-22
+    venue: 神宮
+    round: 2
+    page: 581
+    top: rikkio
+    bottom: keio
+    score: { keio: 5, rikkio: 0 }
+    line_score:
+      rikkio: "000 000 000"
+      keio: "202 000 10x"
+  - date: 1927-09-24
+    venue: 神宮
+    round: 1
+    page: 582
+    top: meiji
+    bottom: hosei
+    score: { hosei: 1, meiji: 1 }
+    line_score:
+      meiji: "000 000 100 000 000"
+      hosei: "000 001 000 000 000"
+  - date: 1927-09-24
+    venue: 戸塚
+    round: 1
+    page: 585
+    top: tokyo
+    bottom: waseda
+    score: { waseda: 5, tokyo: 1 }
+    line_score:
+      tokyo: "000 000 001"
+      waseda: "002 020 01x"
+  - date: 1927-09-25
+    venue: 駒澤
+    round: 2
+    page: 587
+    top: hosei
+    bottom: meiji
+    score: { meiji: 2, hosei: 0 }
+    line_score:
+      hosei: "000 000 000"
+      meiji: "200 000 00x"
+  - date: 1927-09-25
+    venue: 神宮
+    round: 2
+    page: 586
+    top: waseda
+    bottom: tokyo
+    score: { waseda: 2, tokyo: 0 }
+    line_score:
+      waseda: "200 000 000"
+      tokyo: "000 000 000"
+  - date: 1927-09-26
+    venue: 神宮
+    round: 3
+    page: 589
+    top: meiji
+    bottom: hosei
+    score: { meiji: 3, hosei: 1 }
+    line_score:
+      meiji: "000 003 000"
+      hosei: "010 000 000"
+  - date: 1927-09-30
+    venue: 神宮
+    round: 1
+    page: 591
+    top: hosei
+    bottom: keio
+    score: { hosei: 5, keio: 1 }
+    line_score:
+      hosei: "000 500 000"
+      keio: "000 100 000"
+  - date: 1927-10-01
+    venue: 神宮
+    round: 2
+    page: 594
+    top: keio
+    bottom: hosei
+    score: { keio: 2, hosei: 1 }
+    line_score:
+      keio: "001 010 000"
+      hosei: "100 000 000"
+  - date: 1927-10-01
+    venue: 戸塚
+    round: 1
+    page: 596
+    score: { waseda: 2, rikkio: 1 }
+  - date: 1927-10-03
+    venue: 戸塚
+    round: 3
+    page: 597
+    top: hosei
+    bottom: keio
+    score: { hosei: 2, keio: 1 }
+    line_score:
+      hosei: "001 000 100"
+      keio: "100 000 000"
+  - date: 1927-10-03
+    venue: 神宮
+    round: 2
+    page: 600
+    score: { waseda: 9, rikkio: 1 }
+  - date: 1927-10-04
+    venue: 神宮
+    round: 1
+    page: 601
+    top: tokyo
+    bottom: meiji
+    score: { meiji: 1, tokyo: 0 }
+    line_score:
+      tokyo: "000 000 000 00"
+      meiji: "000 000 000 01"
+  - date: 1927-10-05
+    venue: 戸塚
+    round: 1
+    page: 603
+    top: hosei
+    bottom: waseda
+    score: { waseda: 7, hosei: 0 }
+    line_score:
+      hosei: "000 000 00"
+      waseda: "030 000 22"
+  - date: 1927-10-06
+    venue: 神宮
+    round: 2
+    page: 606
+    top: waseda
+    bottom: hosei
+    score: { hosei: 0, waseda: 0 }
+    line_score:
+      waseda: "000 000 000 000 000"
+      hosei: "000 000 000 000 000"
+  - date: 1927-10-07
+    venue: 神宮
+    round: 3
+    page: 609
+    top: hosei
+    bottom: waseda
+    score: { waseda: 5, hosei: 1 }
+    line_score:
+      hosei: "000 001 000"
+      waseda: "001 013 00x"
+  - date: 1927-10-09
+    venue: 新田
+    round: 1
+    page: 614
+    top: tokyo
+    bottom: keio
+    score: { keio: 3, tokyo: 1 }
+    line_score:
+      tokyo: "000 100 000"
+      keio: "000 100 11x"
+  - date: 1927-10-09
+    venue: 神宮
+    round: 1
+    page: 611
+    score: { rikkio: 3, meiji: 3 }
+  - date: 1927-10-10
+    venue: 神宮
+    round: 2
+    page: 617
+    top: keio
+    bottom: tokyo
+    score: { keio: 3, tokyo: 1 }
+    line_score:
+      keio: "000 000 030"
+      tokyo: "001 000 000"
+  - date: 1927-10-10
+    venue: 駒澤
+    round: 2
+    page: 615
+    score: { meiji: 2, rikkio: 1 }
+  - date: 1927-10-14
+    venue: 戸塚
+    round: 1
+    page: 618
+    top: meiji
+    bottom: waseda
+    score: { meiji: 1, waseda: 0 }
+    line_score:
+      meiji: "000 000 100"
+      waseda: "000 000 000"
+  - date: 1927-10-15
+    venue: 神宮
+    round: 2
+    page: 620
+    top: waseda
+    bottom: meiji
+    score: { meiji: 6, waseda: 1 }
+    line_score:
+      waseda: "001 000 000"
+      meiji: "100 000 05x"
+  - date: 1927-10-16
+    venue: 神宮
+    round: 1
+    page: 623
+    score: { tokyo: 3, rikkio: 2 }
+  - date: 1927-10-17
+    venue: 神宮
+    round: 2
+    page: 625
+    score: { tokyo: 3, rikkio: 1 }
+  - date: 1927-10-20
+    venue: 神宮
+    round: 3
+    page: 626
+    score: { meiji: 4, rikkio: 1 }
+  - date: 1927-10-22
+    venue: 神宮
+    round: 1
+    page: 628
+    top: hosei
+    bottom: tokyo
+    score: { tokyo: 5, hosei: 1 }
+    line_score:
+      hosei: "000 010 000"
+      tokyo: "002 300 00x"
+  - date: 1927-10-22
+    venue: 新田
+    round: 1
+    page: 629
+    top: meiji
+    bottom: keio
+    score: { meiji: 1, keio: 0 }
+    line_score:
+      meiji: "000 001 000"
+      keio: "000 000 000"
+  - date: 1927-10-23
+    venue: 中野
+    round: 2
+    page: 635
+    top: tokyo
+    bottom: hosei
+    score: { hosei: 5, tokyo: 0 }
+    line_score:
+      tokyo: "000 000 000"
+      hosei: "050 000 00x"
+  - date: 1927-10-23
+    venue: 神宮
+    round: 2
+    page: 631
+    top: keio
+    bottom: meiji
+    score: { meiji: 3, keio: 3 }
+    line_score:
+      keio: "100 001 001 00"
+      meiji: "000 000 030 00"
+  - date: 1927-10-24
+    venue: 神宮
+    round: 3
+    page: 636
+    top: hosei
+    bottom: tokyo
+    score: { tokyo: 1, hosei: 1 }
+    line_score:
+      hosei: "000 000 100 000"
+      tokyo: "010 000 000 000"
+  - date: 1927-10-24
+    venue: 新田
+    round: 3
+    page: 637
+    top: meiji
+    bottom: keio
+    score: { keio: 6, meiji: 0 }
+    line_score:
+      meiji: "000 000 000"
+      keio: "100 023 00x"
+  - date: 1927-10-25
+    venue: 中野
+    round: 4
+    page: 642
+    top: tokyo
+    bottom: hosei
+    score: { tokyo: 2, hosei: 0 }
+    line_score:
+      tokyo: "020 000 000"
+      hosei: "000 000 000"
+  - date: 1927-10-25
+    venue: 神宮
+    round: 4
+    page: 640
+    top: keio
+    bottom: meiji
+    score: { keio: 4, meiji: 2 }
+    line_score:
+      keio: "000 004 000"
+      meiji: "101 000 000"
+  - date: 1927-10-28
+    venue: 神宮
+    round: 1
+    page: 644
+    score: { rikkio: 1, hosei: 0 }
+  - date: 1927-10-29
+    venue: 駒澤
+    round: 2
+    page: 646
+    top: meiji
+    bottom: tokyo
+    score: { tokyo: 2, meiji: 2 }
+    line_score:
+      meiji: "011 000 000 0"
+      tokyo: "000 000 020 0"
+  - date: 1927-10-29
+    venue: 神宮
+    round: 2
+    page: 645
+    score: { rikkio: 2, hosei: 2 }
+  - date: 1927-11-06
+    venue: 神宮
+    round: 1
+    page: 648
+    top: waseda
+    bottom: keio
+    score: { keio: 6, waseda: 0 }
+    line_score:
+      waseda: "000 000 000"
+      keio: "013 002 00x"
+  - date: 1927-11-07
+    venue: 神宮
+    round: 2
+    page: 656
+    top: keio
+    bottom: waseda
+    score: { keio: 3, waseda: 0 }
+    line_score:
+      keio: "001 100 100"
+      waseda: "000 000 000"
+  - date: 1927-11-08
+    venue: 神宮
+    round: 3
+    page: 662
+    score: { rikkio: 0, hosei: 0 }
+  - date: 1927-11-09
+    venue: 神宮
+    round: 4
+    page: 663
+    score: { hosei: 3, rikkio: 2 }
+  - date: 1927-11-10
+    venue: 中野
+    round: 5
+    page: 665
+    score: { rikkio: 1, hosei: 0 }
+  - date: 1927-11-10
+    venue: 神宮
+    round: 3
+    page: 666
+    top: tokyo
+    bottom: meiji
+    score: { meiji: 2, tokyo: 1 }
+    line_score:
+      tokyo: "000 010 000"
+      meiji: "000 101 00x"
