@@ -155,4 +155,20 @@ class SourceGameImportTest < ActiveSupport::TestCase
     assert_equal 26, Game.where(season: season).count
     assert_equal 1, rikkyo_game.reload.source_also.size
   end
+
+  test "takes a game the club history has on another day (same_as) as the same game" do
+    season = Season.create!(year: 1928, term: "autumn")
+    University.create!(name: "Waseda University", short_name: "早大", slug: "waseda", position: 13)
+    University.create!(name: "Meiji University", short_name: "明大", slug: "meiji", position: 15)
+    tokyo = University.create!(name: "Tokyo University", short_name: "東大", slug: "tokyo", position: 17)
+    SourceGameImport.season(Rails.root.join("db/sources/rikkyo_yakyubushi_1981/1928_autumn.yml"))
+
+    SourceGameImport.season(Rails.root.join("db/sources/rokudaigaku_yakyu_zenshu_1931/1928_autumn.yml"))
+
+    assert_equal 35, Game.where(season: season).count
+    first = Game.find_by!(season: season, team0: tokyo, team1: @rikkio, game_number: 1)
+    assert_equal Date.new(1928, 10, 17), first.played_on # the club history's, as printed
+    assert_equal %w[スコア 球場], first.source_also.first["agrees"] # not 日付
+    assert_match "十月二十五日", first.source_notes.last
+  end
 end

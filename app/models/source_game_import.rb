@@ -82,7 +82,8 @@ class SourceGameImport
     top, bottom = (sides_known?(entry) ? entry.values_at("top", "bottom") : entry["score"].keys).map { |slug| University.find_by!(slug: slug) }
 
     pair = [ top.id, bottom.id ]
-    game = Game.find_by(season: season, played_on: played_on, team0_id: pair, team1_id: pair)
+    # same_as: the date another book (the club history) gives the same game, where the two disagree.
+    game = Game.find_by(season: season, played_on: entry["same_as"] || played_on, team0_id: pair, team1_id: pair)
     return also_in_this_book(game, entry) if game && !game.source_citation.to_s.start_with?(book)
 
     game ||= Game.new(season: season, played_on: played_on)
@@ -105,9 +106,9 @@ class SourceGameImport
   end
 
   # A game the site has from another source: this book only adds its citation
-  # (Game#source_also), with what the two have the same (agrees: 日付 always,
-  # since that is how the game is found, then スコア, 球場 and 回ごとの得点 where
-  # this book gives them), and its notes of discrepancies, which the game page
+  # (Game#source_also), with what the two have the same (agrees: 日付 unless the
+  # file says the other book has the game on another day, same_as, then スコア,
+  # 球場 and 回ごとの得点 where this book gives them), and its notes of discrepancies, which the game page
   # shows. A Scorebook game is left alone.
   def also_in_this_book(game, entry)
     return game if game.source_citation.blank?
@@ -125,7 +126,8 @@ class SourceGameImport
   def agreements(game, entry)
     board = game.source_scoreboard || {}
     score = entry["score"] || {}
-    agrees = [ "日付" ]
+    agrees = []
+    agrees << "日付" if game.played_on == entry["date"]
     agrees << "スコア" if score[game.team0.slug] == game.team0_score && score[game.team1.slug] == game.team1_score
     agrees << "球場" if entry["venue"].present? && entry["venue"] == board["stadium"]
     agrees << "回ごとの得点" if entry["line_score"] && same_innings?(game, entry, board)
